@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's for Ada</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        body.theme-alt {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+        
+        #container {
+            text-align: center;
+            max-width: 600px;
+            padding: 40px;
+            z-index: 2;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 12px 24px;
+            margin: 10px;
+            font-size: 1.1em;
+            font-family: 'Playfair Display', serif;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        #adaImage {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 1s ease;
+            max-width: 300px;
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        #adaImage.visible {
+            opacity: 1;
+        }
+        
+        #adaImage img {
+            width: 100%;
+            height: auto;
+            border-radius: 50%;
+        }
+        
+        #popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 15;
+            display: none;
+            max-width: 400px;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5em;
+        }
+        
+        #popup.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -60%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+        
+        #modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+        }
+        
+        #modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        #message {
+            width: 100%;
+            height: 100px;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Playfair Display', serif;
+            resize: vertical;
+        }
+        
+        .close-btn {
+            background: #f5576c;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 50%;
+            cursor: pointer;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.2em;
+        }
+        
+        /* Subtle floating hearts for immersion */
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 20px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            10%, 90% { opacity: 1; }
+            50% { transform: translateY(-100px) rotate(180deg); }
+        }
+        
+        /* Generate floating hearts */
+        body::before, body::after {
+            content: '♥';
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        body::before { left: 10%; animation-delay: 0s; }
+        body::after { right: 10%; animation-delay: 3s; }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h1>To Ada, My Eternal Muse</h1>
+        <p>In the quiet symphony of our shared silences, your presence composes the most exquisite melody I've ever known. This day, let every heartbeat echo our unspoken promises.</p>
+        <br>
+        <button id="themeBtn">Unveil a New Whisper</button>
+        <button id="adaBtn">Call Forth Ada</button>
+        <button id="messageBtn">Pen a Secret Vow</button>
+    </div>
+    
+    <div id="adaImage">
+        <!-- Placeholder for Ada's image; replace src with actual URL -->
+        <img src="https://via.placeholder.com/300x300/ff69b4/fff?text=Ada" alt="Ada">
+    </div>
+    
+    <div id="popup">
+        <div style="font-size: 2em; margin-bottom: 10px;">My Dearest Ada,</div>
+        <p>You are the velvet night to my wandering stars, the gentle dawn that awakens my soul. In your eyes, I find infinities; in your touch, eternities. Forever yours, in whispers and wonders.</p>
+        <button onclick="closePopup()" style="margin-top: 20px; background: #f5576c;">Close</button>
+    </div>
+    
+    <div id="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2 style="color: #f5576c; margin-bottom: 20px;">Whisper to Ada</h2>
+            <textarea id="message" placeholder="Pour your heart here... every word a petal in our garden of love."></textarea>
+            <br>
+            <button onclick="sendMessage()">Seal with a Kiss</button>
+        </div>
+    </div>
+    
+    <script>
+        const themeBtn = document.getElementById('themeBtn');
+        const adaBtn = document.getElementById('adaBtn');
+        const messageBtn = document.getElementById('messageBtn');
+        const popup = document.getElementById('popup');
+        const modal = document.getElementById('modal');
+        const adaImage = document.getElementById('adaImage');
+        const messageInput = document.getElementById('message');
+        
+        let themeToggled = false;
+        
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('theme-alt');
+            themeToggled = !themeToggled;
+            popup.classList.add('show');
+            // Optional: Change popup text based on theme
+            if (themeToggled) {
+                popup.querySelector('p').textContent = 'Ada, in the hush of twilight, you are my hidden constellation, guiding me through the velvet unknown. With every breath, I choose you anew.';
+            } else {
+                popup.querySelector('p').textContent = 'My Dearest Ada, You are the velvet night to my wandering stars, the gentle dawn that awakens my soul. In your eyes, I find infinities; in your touch, eternities. Forever yours, in whispers and wonders.';
+            }
+        });
+        
+        function closePopup() {
+            popup.classList.remove('show');
+        }
+        
+        adaBtn.addEventListener('click', () => {
+            adaImage.classList.toggle('visible');
+            if (adaImage.classList.contains('visible')) {
+                adaBtn.textContent = 'Hide Ada';
+            } else {
+                adaBtn.textContent = 'Call Forth Ada';
+            }
+        });
+        
+        messageBtn.addEventListener('click', () => {
+            modal.classList.add('show');
+            messageInput.focus();
+        });
+        
+        function closeModal() {
+            modal.classList.remove('show');
+            messageInput.value = '';
+        }
+        
+        function sendMessage() {
+            const msg = messageInput.value.trim();
+            if (msg) {
+                alert('Your vow has been whispered to the winds, Ada. 💕\n\n' + msg); // Replace with display logic if desired
+                closeModal();
+            } else {
+                alert('Let your heart speak, even if in silence.');
+            }
+        }
+        
+        // Close modal on outside click
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
